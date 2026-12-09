@@ -1,12 +1,50 @@
 #Importing necessary libraries-------------------------------------------->
 import streamlit as st
 from openai import OpenAI
+import time
 
 # Setting up the Streamlit page configuration
-st.set_page_config(page_title = "Interview Simulator", page_icon=":speech_balloon:")
-st.title("Chatbot")
+st.set_page_config(page_title = "Interview Simulator", page_icon=":speech_balloon:", layout="wide")
+
+st.markdown("""
+    <style>
+        .block-container {
+            padding-top: 1rem;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+#Setting page title ----------------------------->
+st.title("Prep-Mate AI", anchor="prepmate")
+
+
+# Initialize session state
+if "welcome_shown" not in st.session_state:
+    st.session_state.welcome_shown = False
+
+# Welcome screen
+if not st.session_state.welcome_shown:
+
+    # Display welcome GIF
+    st.image("welcome.gif", use_container_width=True)
+
+    st.markdown(
+        "<h2 style='text-align: center;'>Welcome to AI Interview Simulator!</h2>",
+        unsafe_allow_html=True
+    )
+
+    # Wait for 3 seconds
+    time.sleep(3)
+
+    # Mark welcome screen as completed
+    st.session_state.welcome_shown = True
+
+    # Rerun the application
+    st.rerun()
+
 
 # Setting up the Session state variables to track the progress of the interview---------------->
+
 if "setup_complete" not in st.session_state:
     st.session_state.setup_complete = False
 
