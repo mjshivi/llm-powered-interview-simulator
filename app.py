@@ -2,6 +2,7 @@
 import streamlit as st
 from openai import OpenAI
 import time
+import base64
 
 # Setting up the Streamlit page configuration
 st.set_page_config(page_title = "Interview Simulator", page_icon=":speech_balloon:", layout="wide")
@@ -15,14 +16,14 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 #Setting page title ----------------------------->
-st.title("Prep-Mate AI", anchor="prepmate")
+st.title("Prep-Mate AI")
 
 
-# Initialize session state
+# Welcome screen ------------------->
 if "welcome_shown" not in st.session_state:
     st.session_state.welcome_shown = False
 
-# Welcome screen
+
 if not st.session_state.welcome_shown:
 
     # Display welcome GIF
