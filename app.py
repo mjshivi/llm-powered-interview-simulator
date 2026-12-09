@@ -33,8 +33,8 @@ if not st.session_state.welcome_shown:
         unsafe_allow_html=True
     )
 
-    # Wait for 3 seconds
-    time.sleep(3)
+    # Wait for 4 seconds
+    time.sleep(4)
 
     # Mark welcome screen as completed
     st.session_state.welcome_shown = True
